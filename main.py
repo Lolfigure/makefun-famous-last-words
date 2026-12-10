@@ -10,6 +10,8 @@ The program's complete joke is a single line, printed as-is for the entry.
 Running this module invokes the same small check before displaying that line.
 """
 
+from pathlib import Path
+
 LINE = "It's one line of code and I already tested it in my head — deploying now, my flight boards in ten minutes."
 
 
@@ -17,6 +19,10 @@ def main() -> None:
     """Check the bounty's length limit and print its one-line entry."""
     # Guard the bounty's 140-character limit.
     assert len(LINE) <= 140
+    # Save the entry for the judge when its output directory is available.
+    output_dir = Path("/output")
+    if output_dir.is_dir():
+        (output_dir / "entry.txt").write_text(f"{LINE}\n")
     print(LINE)
 
 
